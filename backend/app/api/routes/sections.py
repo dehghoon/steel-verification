@@ -3,12 +3,13 @@ from fastapi import APIRouter, Query
 from app.core.config import settings
 from app.models.api import SectionListResponse, SectionRecord
 from app.services.cisc import CiscDatasetService
+from app.services.sel01_cisc_source import cisc_service_from_settings
 
 router = APIRouter(prefix="/sections", tags=["sections"])
 
 
 def service() -> CiscDatasetService:
-    return CiscDatasetService(settings.cisc_dataset_path)
+    return cisc_service_from_settings(settings.cisc_dataset_path)
 
 
 @router.get("", response_model=SectionListResponse)
